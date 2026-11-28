@@ -4,10 +4,10 @@ import { useParams } from 'next/navigation';
 import { useAuth } from '@/app/context/AuthContext';
 import styles from './page.module.css';
 import TaskCardProject from '@/components/TaskCardProject/TaskCardProject';
+import CalendarProject from '@/components/CalendarProject/CalendarProject';
 import ProjectHeader from '@/components/ProjectHeader/ProjectHeader';
 import ModifyTaskModal from '@/components/modals/ModifyTaskModal';
 import { canDeleteTask } from '@/app/utils/permissions';
-import { deleteTask } from '@/app/service/api';
 import { useProjectTaskHandlers } from '@/app/hooks/useProjectTaskHandlers';
 
 export default function ProjectPage() {
@@ -15,6 +15,7 @@ export default function ProjectPage() {
   const { user, token, loading: authLoading } = useAuth();
   const currentUserId = user?.id ?? user?._id ?? user?.userId ?? null;
 
+  const [taskDisplay, setTaskDisplay] = useState('list');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [project, setProject] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -22,10 +23,13 @@ export default function ProjectPage() {
   const [loadingTasks, setLoadingTasks] = useState(true);
   const [error, setError] = useState(null);
   const [editingTask, setEditingTask] = useState(null);
+
   const allowedUserIds = [
-  project?.owner?.id ?? project?.ownerId,
-  ...(project?.members ?? []).map((member) => member?.user?.id ?? member?.userId ?? member?.id),
-].filter(Boolean);
+    project?.owner?.id ?? project?.ownerId,
+    ...(project?.members ?? []).map(
+      (member) => member?.user?.id ?? member?.userId ?? member?.id
+    ),
+  ].filter(Boolean);
 
   useEffect(() => {
     if (authLoading || !id) return;
@@ -54,9 +58,7 @@ export default function ProjectPage() {
 
         if (projectRes.ok) {
           const projectJson = await projectRes.json();
-          setProject(
-            projectJson?.data?.project ?? projectJson?.data ?? null
-          );
+          setProject(projectJson?.data?.project ?? projectJson?.data ?? null);
         }
 
         const json = await tasksRes.json();
@@ -73,17 +75,17 @@ export default function ProjectPage() {
     loadProjectAndTasks();
   }, [id, authLoading, user?.id]);
 
- const {
-  handleTaskCreated,
-  handleTaskEdited,
-  handleCommentAdded,
-  handleDeleteTask,
-} = useProjectTaskHandlers({
-  projectId: id,
-  token,
-  setTasks,
-  setError,
-});
+  const {
+    handleTaskCreated,
+    handleTaskEdited,
+    handleCommentAdded,
+    handleDeleteTask,
+  } = useProjectTaskHandlers({
+    projectId: id,
+    token,
+    setTasks,
+    setError,
+  });
 
   if (authLoading || loadingTasks) {
     return <p className={styles.noTasks}>Chargement du projet...</p>;
@@ -93,20 +95,18 @@ export default function ProjectPage() {
     return <p className={styles.noTasks}>{error}</p>;
   }
 
-  const completedCount = tasks.filter((t) => t.status === 'DONE').length;
-  const progressPercent =
-    tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
-
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTasks = tasks.filter((task) => {
-  const statusMatch = statusFilter === 'ALL' || task.status === statusFilter;
+    const statusMatch = statusFilter === 'ALL' || task.status === statusFilter;
 
     if (!statusMatch) return false;
     if (!normalizedQuery) return true;
 
     const titleMatch = task.title?.toLowerCase().includes(normalizedQuery);
-    const descriptionMatch = task.description?.toLowerCase().includes(normalizedQuery);
+    const descriptionMatch = task.description
+      ?.toLowerCase()
+      .includes(normalizedQuery);
     return titleMatch || descriptionMatch;
   });
 
@@ -115,16 +115,37 @@ export default function ProjectPage() {
       <div>
         <ProjectHeader onTaskCreated={handleTaskCreated} />
       </div>
+
       <div className={styles.taskBarContainer}>
         <div className={styles.taskListContainer}>
           <div className={styles.headerSection}>
             <div>
               <h2 className={styles.sectionTitle}>Tâches du projet</h2>
-              <p className={styles.sectionSubtitle}>
-                Par ordre de priorité
-              </p>
+              <p className={styles.sectionSubtitle}>Par ordre de priorité</p>
             </div>
+
             <div className={styles.controlsGroup}>
+              <div className={styles.toolbar}>
+                <button
+                  type="button"
+                  onClick={() => setTaskDisplay('list')}
+                  className={`${styles.button} ${
+                    taskDisplay === 'list' ? styles.active : ''
+                  }`}
+                >
+                  Liste
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTaskDisplay('calendar')}
+                  className={`${styles.button} ${
+                    taskDisplay === 'calendar' ? styles.active : ''
+                  }`}
+                >
+                  Calendrier
+                </button>
+              </div>
+
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
@@ -163,30 +184,46 @@ export default function ProjectPage() {
             </div>
           </div>
 
-          {filteredTasks.length === 0 ? (
-            <p className={styles.noTasks}>Aucune tâche assignée pour ce projet.</p>
-          ) : (
-            <div className={styles.cardsWrapper}>
-              {filteredTasks.map((task) => (
-                <TaskCardProject
-                  key={task.id}
-                  task={task}
-                  projectId={id}
-                  token={token ?? null}
-                  currentUser={user}  
-                  onEdit={(taskToEdit) => setEditingTask(taskToEdit)}
-                  onDelete={
-                    canDeleteTask(task, project, currentUserId)
-                      ? handleDeleteTask
-                      : undefined
-                  }
-                  onCommentAdded={handleCommentAdded}
-                />
-              ))}
-            </div>
-          )}
+          <div className={styles.content}>
+            {taskDisplay === 'list' ? (
+              filteredTasks.length === 0 ? (
+                <p className={styles.noTasks}>
+                  Aucune tâche assignée pour ce projet.
+                </p>
+              ) : (
+                <div className={styles.cardsWrapper}>
+                  {filteredTasks.map((task) => (
+                    <TaskCardProject
+                      key={task.id}
+                      task={task}
+                      projectId={id}
+                      token={token ?? null}
+                      currentUser={user}
+                      onEdit={(taskToEdit) => setEditingTask(taskToEdit)}
+                      onDelete={
+                        canDeleteTask(task, project, currentUserId)
+                          ? handleDeleteTask
+                          : undefined
+                      }
+                      onCommentAdded={handleCommentAdded}
+                    />
+                  ))}
+                </div>
+              )
+            ) : (
+              <CalendarProject
+                tasks={filteredTasks}
+                onSelectTask={(taskToEdit) => setEditingTask(taskToEdit)}
+                onSelectDate={(date) => {
+                  // Optionnel : si tu veux pré-remplir ou ouvrir la création de tâche à cette date
+                  console.log('Date sélectionnée :', date);
+                }}
+              />
+            )}
+          </div>
         </div>
       </div>
+
       <ModifyTaskModal
         isOpen={Boolean(editingTask)}
         onClose={() => setEditingTask(null)}

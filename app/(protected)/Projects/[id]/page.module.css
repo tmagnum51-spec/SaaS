@@ -211,3 +211,37 @@ position: absolute;
 .viewButton:hover {
   background-color: #1f2937;
 }
+/* Conteneur de la barre d'outils (boutons Liste / Kanban) */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* Style de base des boutons */
+.button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background-color: #ffedd5;
+  border-color: #ffedd5;
+}
+
+/* Style appliqué au bouton ACTIF (sélectionné) */
+.active {
+  background-color: #ffedd5; /* Orange très clair */
+  border-color: #ffedd5;
+  color: #f97316; /* Texte orange vif */
+}

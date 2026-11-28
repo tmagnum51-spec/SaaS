@@ -14,6 +14,7 @@ export default function TaskCardProject({
   onCommentAdded,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [commentInput, setCommentInput] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,12 +62,21 @@ export default function TaskCardProject({
     setIsCommentsOpen((prev) => !prev);
   };
 
+  const toggleMenu = () => {
+    setMenuOpen((prev) => {
+      if (prev) setConfirmDeleteOpen(false);
+      return !prev;
+    });
+  };
+
   const handleEditClick = () => {
+    setConfirmDeleteOpen(false);
     setMenuOpen(false);
     onEdit?.(task);
   };
 
   const handleDeleteClick = () => {
+    setConfirmDeleteOpen(false);
     setMenuOpen(false);
     onDelete?.(task);
   };
@@ -88,17 +98,19 @@ export default function TaskCardProject({
             </h3>
             <p className={styles.taskDescription}>{task.description}</p>
           </div>
+
           <div className={styles.actionMenuWrapper}>
             <button
               type="button"
               className={styles.editDeletebutton}
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={toggleMenu}
               aria-expanded={menuOpen}
             >
               •••
             </button>
+
             {menuOpen && (
-              <div role="menu" className={styles.actionMenu}>
+              <div role="menu" className={styles.actionMenuConfirm}>
                 <button
                   type="button"
                   role="menuitem"
@@ -108,15 +120,37 @@ export default function TaskCardProject({
                   Modifier
                 </button>
 
-                {onDelete && (
+                {onDelete && !confirmDeleteOpen && (
                   <button
                     type="button"
                     role="menuitem"
-                    className={styles.actionMenuItem}
-                    onClick={handleDeleteClick}
+                    className={`${styles.actionMenuItem} ${styles.deleteItem}`}
+                    onClick={() => setConfirmDeleteOpen(true)}
                   >
                     Supprimer
                   </button>
+                )}
+
+                {onDelete && confirmDeleteOpen && (
+                  <div className={styles.confirmDeleteBox}>
+                    <span className={styles.confirmDeleteText}> Pour de vrai ?</span>
+                    <div className={styles.confirmDeleteActions}>
+                      <button
+                        type="button"
+                        className={styles.actionMenuItem}
+                        onClick={() => setConfirmDeleteOpen(false)}
+                      >
+                        Annuler
+                      </button>
+                      <button
+                        type="button"
+                        className={`${styles.actionMenuItem} ${styles.deleteItem}`}
+                        onClick={handleDeleteClick}
+                      >
+                        Confirmer
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
             )}
@@ -191,36 +225,37 @@ export default function TaskCardProject({
               ) : (
                 <p className={styles.emptyComments}>Aucun commentaire pour le moment.</p>
               )}
-<div className={styles.newCommentWrapper}>
-  <div className={styles.comContainer}>
-    <div className={styles.authorInitials}>{currentUserInitials}</div>
-    <form
-      id={`comment-form-${task.id}`}
-      onSubmit={handleCommentSubmit}
-      className={styles.newCommentBox}
-    >
-      <input
-        type="text"
-        className={styles.inputComment}
-        value={commentInput}
-        onChange={(e) => setCommentInput(e.target.value)}
-        placeholder="Ajouter un commentaire..."
-        disabled={isSubmitting}
-      />
-    </form>
-  </div>
 
-  <div className={styles.commentFormFooter}>
-    <button
-      type="submit"
-      form={`comment-form-${task.id}`}
-      className={styles.submitCommentBtn}
-      disabled={isSubmitting || !commentInput.trim()}
-    >
-      {isSubmitting ? 'Envoi...' : 'Envoyer'}
-    </button>
-  </div>
-</div>
+              <div className={styles.newCommentWrapper}>
+                <div className={styles.comContainer}>
+                  <div className={styles.authorInitials}>{currentUserInitials}</div>
+                  <form
+                    id={`comment-form-${task.id}`}
+                    onSubmit={handleCommentSubmit}
+                    className={styles.newCommentBox}
+                  >
+                    <input
+                      type="text"
+                      className={styles.inputComment}
+                      value={commentInput}
+                      onChange={(e) => setCommentInput(e.target.value)}
+                      placeholder="Ajouter un commentaire..."
+                      disabled={isSubmitting}
+                    />
+                  </form>
+                </div>
+
+                <div className={styles.commentFormFooter}>
+                  <button
+                    type="submit"
+                    form={`comment-form-${task.id}`}
+                    className={styles.submitCommentBtn}
+                    disabled={isSubmitting || !commentInput.trim()}
+                  >
+                    {isSubmitting ? 'Envoi...' : 'Envoyer'}
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

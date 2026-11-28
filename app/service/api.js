@@ -25,6 +25,31 @@ export async function updateProfile(profileData, token) {
 
   return data?.data?.user ?? data;
 }
+
+export async function fetchUserData(token) {
+  const res = await fetch('http://localhost:8000/auth/profile', {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  
+  
+  return json?.data?.user || null; 
+}
+
+// Fonction pour récupérer les tâches
+export async function fetchUserTasks(token) {
+  const res = await fetch('http://localhost:8000/dashboard/assigned-tasks', {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  console.log("Données utilisateur reçues :", json);
+  return json?.data?.tasks || []; // On extrait directement le tableau grâce au JSON fourni
+}
+
 // Recupérer tous les utilisateur pour créer le menu de selection des membre de projets et des assignee de tasks
 export async function getAllUsers(token) {
   const headers = {};
