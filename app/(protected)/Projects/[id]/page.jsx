@@ -133,7 +133,7 @@ export default function ProjectPage() {
                     taskDisplay === 'list' ? styles.active : ''
                   }`}
                 >
-                  Liste
+                  <span>📋Liste</span>
                 </button>
                 <button
                   type="button"
@@ -142,7 +142,7 @@ export default function ProjectPage() {
                     taskDisplay === 'calendar' ? styles.active : ''
                   }`}
                 >
-                  Calendrier
+                  <span>📅Calendrier</span>
                 </button>
               </div>
 

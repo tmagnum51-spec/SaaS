@@ -74,6 +74,18 @@
   cursor: pointer;
   transition: background-color 0.2s;
 }
+.cancelButton {
+  background-color: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin:0 12 0 0 ;
+}
 
 .submitButton:hover {
   background-color: #333;

@@ -1,28 +1,177 @@
-.openButton {
+.dashboardContainer {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 40 auto;
+  padding: 28px 40px 0;
+  box-sizing: border-box;
+}
 
-  background-color: #1f1f1f;
+/* Flèche vers la gauche en dehors de la div principale, décalée sur la gauche */
+.backButton {
+  position: absolute;
+  top: 28px;
+  left: -18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #111827;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  z-index: 2;
+}
+
+.backButton:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* Bloc principal centré et aligné avec le contenu de la liste des tâches */
+.headerContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headerTop {
+  width: 100%;
+}
+
+.headerTop > div {
+  width: 100%;
+}
+
+.TitleDescButton {
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  color: #ffffff;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.TitleDesc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.DashboardTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.modifyLink {
+  background: none;
   border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 13px;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
   font-weight: 500;
+  color: #e06d1b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+}
+
+.modifyLink:hover {
+  color: #c2570d;
+  text-decoration-thickness: 2px;
+}
+
+.modifyLink:focus-visible {
+  outline: 2px solid #e06d1b;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.projectDescription {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Boutons d'action à droite : même hauteur (50px) */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.openButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 181px;
   height: 50px;
-  text-align: center;
+  padding: 0 16px;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
 }
+
+.openButton:hover {
+  background-color: #2f2f2f;
+}
+
+.aiButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 50px;
+  padding: 0 18px;
+  background-color: #d95d1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.aiButton:hover {
+  background-color: #bd4e12;
+}
+
+/* Bandeau contributeurs aligné sur la largeur de la carte des tâches */
 .contributorsBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  width: 100%;
   padding: 14px 20px;
-  background-color: #f8f9fa;
+  background-color: #f3f4f6;
   border-radius: 12px;
   flex-wrap: wrap;
+  box-sizing: border-box;
 }
 
 .contributorsLeft {
@@ -77,34 +226,7 @@
   padding: 5px 12px;
   border-radius: 9999px;
 }
-.modifyLink
-{
 
-}
-.modifyLink {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 10px;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #e06d1b; /* ajuste selon ta couleur d'accent */
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.modifyLink:hover {
-  color: #c2570d;
-  text-decoration-thickness: 2px;
-}
-
-.modifyLink:focus-visible {
-  outline: 2px solid #e06d1b;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
 .memberAvatar {
   width: 30px;
   height: 30px;
@@ -126,151 +248,4 @@
   font-weight: 500;
   padding: 5px 14px;
   border-radius: 9999px;
-}
-.dashboardContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 100px 
-}
-.DashboardTitle{
-  font-size: 24px;
-  font-weight: 600;
-  color: #111827;
-  margin: 0;
-}
-.welcomeTitle {
-  font-size: 18px;
-  font-weight: 400;
-  color: #111827;
-  margin: 0;
-}
-
-.toolbar {
-  display: flex;
-  gap: 12px;
-}
-
-/* Style de base pour les deux boutons */
-.button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background-color: #ffffff;
-  border: 0px solid #ffffff;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.button:hover {
-  background-color: #f9fafb;
-  border-color: #f9fafb;
-}
-
-/* Style appliqué uniquement au bouton ACTIF (quand il est sélectionné) */
-.active {
-  background-color: rgba(255, 232, 217, 1); /* Orange très clair */
-  border-color: #ffedd5;
-  color: #f97316; /* Orange vif pour le texte */
-}
-.projectButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 16px;
-  background-color: #111827; /* Fond sombre comme sur la maquette */
-  color: #ffffff;            /* Texte blanc */
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;     /* Supprime le soulignement par défaut des Link */
-  transition: background-color 0.2s ease;
-}
-
-.projectButton:hover {
-  background-color: #1f2937; /* Légèrement plus clair au survol */
-}
-
-/* Conteneur de la barre d'outils (boutons Liste / Kanban) */
-.toolbar {
-  display: flex;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-/* Style de base des boutons */
-.button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background-color: #ffffff;
-  border: 1px solid #ffffff;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #4b5563;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.button:hover {
-  background-color: #ffedd5;
-  border-color: #ffedd5;
-}
-
-/* Style appliqué au bouton ACTIF (sélectionné) */
-.active {
-  background-color: #ffedd5; /* Orange très clair */
-  border-color: #ffedd5;
-  color: #f97316; /* Texte orange vif */
-}
-
-.content {
-  width: 100%;
-  margin-top: 10px;
-}
-.headerTop {
-  display: flex;
-  justify-content: space-between; /* Pousse les éléments aux deux extrémités (gauche et droite) */
-  align-items: center;            /* Aligne verticalement le bouton au même niveau que le texte */
-  width: 100%;
-  margin-bottom: 2rem;
-}
-.TitleDescButton {
-  display: flex;
-  justify-content: space-between; /* Pousse les éléments aux deux extrémités (gauche et droite) */
-  align-items: center;            /* Aligne verticalement le bouton au même niveau que le texte */
-  width: 100%;
-  margin-bottom: 2rem;
-
-}
-.openButton {
-
-  background-color: #1f1f1f;
-  justify-content: space-between;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  width: 181px;
-  height: 50px;
-  text-align: center;
-}
-.contributorsBar {
-  background-color: rgba(243, 244, 246, 1);
-  min-width: 1140px;
-  
 }

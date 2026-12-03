@@ -1,0 +1,231 @@
+/* Conteneur principal : occupe la hauteur disponible et garde la barre de prompt en bas */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  max-height: 70vh;
+  gap: 16px;
+}
+
+/* Titre avec icône étoile / sparkle */
+.modalTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sparkleIcon {
+  display: inline-flex;
+  align-items: center;
+  color: #e86f38;
+}
+
+/* Zone centrale : défile si la liste des suggestions est longue */
+.contentArea {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 4px;
+}
+
+/* Messages d'état et d'erreur */
+.statusText {
+  margin: auto 0;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.errorText {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.9rem;
+}
+
+/* Liste verticale des cartes de tâches suggérées */
+.cardsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Carte individuelle d'une proposition de tâche */
+.card {
+  background-color: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.cardDescription {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+/* Barre d'actions "Supprimer | Modifier" en bas de chaque carte */
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.actionBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #374151;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actionBtn:hover:not(:disabled) {
+  color: #111827;
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.separator {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* Mode édition inline sur une carte */
+.editBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+.saveEditBtn,
+.cancelEditBtn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+}
+
+.saveEditBtn {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border-color: #1f1f1f;
+}
+
+.cancelEditBtn {
+  background-color: #ffffff;
+  color: #374151;
+}
+
+/* Zone du bouton principal "+ Ajouter les tâches" */
+.bulkActionRow {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.addAllBtn {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.addAllBtn:hover:not(:disabled) {
+  background-color: #333333;
+}
+
+.addAllBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Barre de saisie du prompt en bas de la modale */
+.promptBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.promptInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #111827;
+  background: transparent;
+}
+
+.promptInput::placeholder {
+  color: #9ca3af;
+}
+
+/* Bouton rond orange "+" pour envoyer le prompt */
+.sendBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: #e86f38;
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background-color: #d45d27;
+}
+
+.sendBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

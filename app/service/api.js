@@ -26,6 +26,31 @@ export async function updateProfile(profileData, token) {
   return data?.data?.user ?? data;
 }
 
+export async function updatePassword(profileData, token) {
+  const headers = {
+    'Content-Type': 'application/json',
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch('http://localhost:8000/auth/password', {
+    method: 'PUT',
+    headers,
+    credentials: 'include',
+    body: JSON.stringify(profileData),
+  });
+
+  const data = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    throw new Error(data?.message || `Erreur mise à jour de votre mot de passe (${res.status})`);
+  }
+
+  return data?.data?.user ?? data;
+}
+
 export async function fetchUserData(token) {
   const res = await fetch('http://localhost:8000/auth/profile', {
     headers: { Authorization: `Bearer ${token}` },
