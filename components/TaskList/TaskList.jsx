@@ -4,7 +4,7 @@ import { useState } from 'react';
 import TaskCard from '../TaskCard/TaskCard';
 import styles from './TaskList.module.css';
 
-export default function TaskList({ tasks }) {
+export default function TaskList({ tasks, projectsMap = {}}) {
   const [searchQuery, setSearchQuery] = useState('');
 
   if (tasks === undefined) {
@@ -60,7 +60,11 @@ export default function TaskList({ tasks }) {
       <div className={styles.cardsWrapper}>
         {filteredTasks.length > 0 ? (
           filteredTasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard 
+            key={task.id} 
+            task={task} 
+            projectName={projectsMap?.[String(task.projectId)]}
+            />
           ))
         ) : (
           <p className={styles.noTasks}>Aucune tâche ne correspond à la recherche</p>

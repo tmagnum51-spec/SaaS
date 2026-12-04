@@ -21,7 +21,7 @@
   height: 44px;
   padding: 0 14px;
   border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border-radius:4px;
   background-color: #ffffff;
   font-size: 14px;
   color: #111827;
@@ -42,7 +42,7 @@
 
 .priorityPill {
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 99px;
   border: 1.5px solid transparent;
   font-size: 13px;
   font-weight: 500;

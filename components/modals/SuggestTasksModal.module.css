@@ -186,9 +186,9 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px 8px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background-color: #ffffff;
+  border: 0px solid #e5e7eb;
+  border-radius: 99px;
+  background-color: rgba(249, 250, 251, 1);
 }
 
 .promptInput {
@@ -201,7 +201,7 @@
 }
 
 .promptInput::placeholder {
-  color: #9ca3af;
+  color: rgb(0, 0, 0, 1);
 }
 
 /* Bouton rond orange "+" pour envoyer le prompt */

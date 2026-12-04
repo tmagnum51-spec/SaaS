@@ -6,6 +6,7 @@ import { getAllUsers } from '@/app/service/api';
 import styles from './CreateProjectModal.module.css';
 import ContributorChip from '../contributorBadges/ContributorChip';
 
+
 export default function ContributorSelector({
   label = 'Contributeurs',
   selectedIds = [],

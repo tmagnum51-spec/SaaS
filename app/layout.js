@@ -3,6 +3,7 @@ import "./globals.css";
 import Navigation from "../components/Navigation/Navigation"
 import Footer from "../components/Footer/Footer"
 import { AuthProvider } from "./context/AuthContext";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <AuthProvider>
-          <Navigation />
+          <Suspense fallback={null}>
+            <Navigation />
+          </Suspense>
           <main>{children}</main>
           <Footer />
         </AuthProvider>

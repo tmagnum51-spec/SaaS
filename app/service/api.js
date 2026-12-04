@@ -69,10 +69,22 @@ export async function fetchUserTasks(token) {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
   });
-  if (!res.ok) return null;
+  if (!res.ok) return [];
   const json = await res.json();
   console.log("Données utilisateur reçues :", json);
   return json?.data?.tasks || []; // On extrait directement le tableau grâce au JSON fourni
+}
+
+// Fonction pour récupérer les projets
+export async function fetchUserProjects(token) {
+  const res = await fetch('http://localhost:8000/projects', {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  console.log("Données projets reçues :", json);
+  return json?.data?.projects || []; // On extrait directement le tableau grâce au JSON fourni
 }
 
 // Recupérer tous les utilisateur pour créer le menu de selection des membre de projets et des assignee de tasks

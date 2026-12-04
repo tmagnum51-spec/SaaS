@@ -7,7 +7,7 @@ import CreateProjectModal from '../modals/CreateProjectModal';
 import { useAuth } from '@/app/context/AuthContext';
 // On retire l'import de Kanban pour l'instant
 
-export default function DashboardHeader({ tasks }) {
+export default function DashboardHeader({ tasks, projects }) {
   const {user, loading:authLoading} = useAuth();
   console.log("🔍 Objet user complet dans le contexte :", user);
   console.log("⏳ État du loading auth :", authLoading);
@@ -19,6 +19,10 @@ export default function DashboardHeader({ tasks }) {
 
   // 1. Déclaration de l'état pour contrôler l'ouverture de la modale (fermée par défaut)
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const projectsMap = Object.fromEntries(
+  (projects || []).map((project) => [String(project.id), project.name])
+);
 
   return (
     <>
@@ -65,10 +69,16 @@ export default function DashboardHeader({ tasks }) {
       <div className={styles.content}>
         {/* On affiche uniquement TaskList en attendant de créer le Kanban */}
         {taskDisplay === 'list' ? (
-          <TaskList tasks={tasks} />
+          <TaskList 
+          tasks={tasks}
+          projectsMap={projectsMap}
+          />
         ) : (
           (
-          <TaskKanban tasks={tasks} />
+          <TaskKanban 
+          tasks={tasks} 
+          projectsMap={projectsMap}
+          />
         )
         )}
         </div>

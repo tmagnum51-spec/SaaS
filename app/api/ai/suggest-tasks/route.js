@@ -4,8 +4,8 @@ import { NextResponse } from 'next/server';
 // Import de la classe principale du SDK officiel Google Gemini
 import { GoogleGenAI } from '@google/genai';
 
-// Liste ordonnée des modèles à essayer tour à tour :
-// si le 1er échoue (indisponibilité, quota, etc.), on passe au suivant
+// Liste des modèles à essayer tour à tour :
+// si le 1er échoue, on passe au suivant
 const MODEL_CANDIDATES = [
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',

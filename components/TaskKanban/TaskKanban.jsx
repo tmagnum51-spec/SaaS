@@ -3,7 +3,7 @@ import { useState } from 'react';
 import styles from './TaskKanban.module.css';
 import TaskCard from '../TaskCard/TaskCard';
 
-export default function Kanban({ tasks }) {
+export default function Kanban({ tasks, projectsMap = {}}) {
   // 1. Gestion du chargement et du tableau vide
   console.log("🔍 [DEBUG Kanban] Tasks reçues :", tasks);
   
@@ -57,7 +57,11 @@ export default function Kanban({ tasks }) {
         </div>
         <div className={styles.cardsWrapper}>
           {doneTasks.map(task => (
-            <TaskCard key={task.id} task={task} />
+            <TaskCard 
+            key={task.id} 
+            task={task}
+            projectName={projectsMap?.[String(task.projectId)]}
+            />
           ))}
         </div>
       </div>
