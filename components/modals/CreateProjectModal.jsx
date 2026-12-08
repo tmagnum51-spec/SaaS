@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import {useCallback, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 import { createProjects } from '@/app/service/api';
 import ModalWrapper from './ModalWrapper';
@@ -27,6 +27,10 @@ export default function CreateProjectModal({ isOpen, onClose, onProjectCreated }
     setError('');
     onClose();
   };
+
+  const handleSelectedUsersChange = useCallback((users) => {
+  setSelectedContributors(users);
+}, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -92,7 +96,7 @@ export default function CreateProjectModal({ isOpen, onClose, onProjectCreated }
           label="Contributeurs"
           selectedIds={selectedContributorIds}
           onChange={setSelectedContributorIds}
-          onSelectedUsersChange={setSelectedContributors}
+          onSelectedUsersChange={handleSelectedUsersChange}
         />
 
         {error && <p className={styles.errorText}>{error}</p>}

@@ -1,58 +1,56 @@
 'use client';
+
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import styles from './DashboardHeader.module.css';
 import TaskList from '../TaskList/TaskList';
 import TaskKanban from '../TaskKanban/TaskKanban';
 import CreateProjectModal from '../modals/CreateProjectModal';
 import { useAuth } from '@/app/context/AuthContext';
-// On retire l'import de Kanban pour l'instant
 
 export default function DashboardHeader({ tasks, projects }) {
-  const {user, loading:authLoading} = useAuth();
-  console.log("🔍 Objet user complet dans le contexte :", user);
-  console.log("⏳ État du loading auth :", authLoading);
+  const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
   const [taskDisplay, setTaskDisplay] = useState('list');
-   
-  const fullName = user?.name || null; 
-
-  console.log ("ce que contient fullname :", fullName);
-
-  // 1. Déclaration de l'état pour contrôler l'ouverture de la modale (fermée par défaut)
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const fullName = user?.name || null;
+
   const projectsMap = Object.fromEntries(
-  (projects || []).map((project) => [String(project.id), project.name])
-);
+    (projects || []).map((project) => [String(project.id), project.name])
+  );
+
+  const handleProjectCreated = () => {
+    router.push('/projects');
+    router.refresh();
+  };
 
   return (
     <>
       <div className={styles.dashboardContainer}>
-            <div className={styles.headerTop}>
-                <div>
-                    <h1 className={styles.DashboardTitle}> 
-                        Tableau de bord
-                    </h1>
-                    {/* 2. Le bouton qui déclenche l'ouverture au clic */}
-            
-                    <h2 className={styles.welcomeTitle}>  
-                    Bonjour {fullName}, voici un aperçu de vos projets et tâches
-                    </h2>
-                </div>
-                <button 
-                onClick={() => setIsModalOpen(true)} 
-                className={styles.openButton}
-            >
-                + Créer un projet
-                </button>
+        <div className={styles.headerTop}>
+          <div>
+            <h1 className={styles.DashboardTitle}>Tableau de bord</h1>
+            <h2 className={styles.welcomeTitle}>
+              Bonjour {fullName}, voici un aperçu de vos projets et tâches
+            </h2>
+          </div>
 
-            {/* On appelle la modale en lui passant l'état et de quoi la fermer */}
-            <CreateProjectModal 
-            isOpen={isModalOpen} 
-            onClose={() => setIsModalOpen(false)} />
-            </div>
-        
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className={styles.openButton}
+          >
+            + Créer un projet
+          </button>
+
+          <CreateProjectModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onProjectCreated={handleProjectCreated}
+          />
+        </div>      
       
-
       <div className={styles.toolbar}>
         <button
             onClick={() => setTaskDisplay('list')}

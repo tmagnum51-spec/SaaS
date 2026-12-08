@@ -98,6 +98,8 @@
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .todo {
@@ -142,7 +144,11 @@
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  margin-left: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
+  
 
 .viewButton:hover {
   background-color: #1f2937;
@@ -152,4 +158,31 @@
   height: 16px;
   flex-shrink: 0; /* Empêche l'icône de se faire écraser si le texte est long */
   align-items: center;
+}
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  min-width: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.projectItem {
+  flex-shrink: 1; /* seul le projet cède de la place quand l'espace manque */
+}
+
+.projectName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
 }

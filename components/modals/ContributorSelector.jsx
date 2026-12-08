@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 import { getAllUsers } from '@/app/service/api';
 import styles from './CreateProjectModal.module.css';
 import ContributorChip from '../contributorBadges/ContributorChip';
-
 
 export default function ContributorSelector({
   label = 'Contributeurs',
@@ -29,7 +28,7 @@ export default function ContributorSelector({
     getAllUsers(token)
       .then((users) => {
         if (isMounted) {
-          setContributorsList(users);
+          setContributorsList(Array.isArray(users) ? users : []);
         }
       })
       .catch((err) => {
@@ -62,32 +61,45 @@ export default function ContributorSelector({
     onChange(selectedIds.filter((id) => String(id) !== String(idToRemove)));
   };
 
-  const normalizedAllowedIds = Array.isArray(allowedIds)
-    ? allowedIds.map(String)
-    : null;
-
-  const normalizedSelectedIds = selectedIds.map(String);
-
-  const eligibleUsers = normalizedAllowedIds
-    ? contributorsList.filter((user) =>
-        normalizedAllowedIds.includes(String(user.id))
-      )
-    : contributorsList;
-
-  const selectedUsers = eligibleUsers.filter((user) =>
-    normalizedSelectedIds.includes(String(user.id))
+  const normalizedAllowedIds = useMemo(
+    () => (Array.isArray(allowedIds) ? allowedIds.map(String) : null),
+    [allowedIds]
   );
+
+  const normalizedSelectedIds = useMemo(
+    () => selectedIds.map(String),
+    [selectedIds]
+  );
+
+  const eligibleUsers = useMemo(
+    () =>
+      normalizedAllowedIds
+        ? contributorsList.filter((user) =>
+            normalizedAllowedIds.includes(String(user.id))
+          )
+        : contributorsList,
+    [contributorsList, normalizedAllowedIds]
+  );
+
+  const selectedUsers = useMemo(
+    () =>
+      eligibleUsers.filter((user) =>
+        normalizedSelectedIds.includes(String(user.id))
+      ),
+    [eligibleUsers, normalizedSelectedIds]
+  );
+
+  const availableUsers = useMemo(
+    () =>
+      eligibleUsers.filter(
+        (user) => !normalizedSelectedIds.includes(String(user.id))
+      ),
+    [eligibleUsers, normalizedSelectedIds]
+  );
+
   useEffect(() => {
     onSelectedUsersChange?.(selectedUsers);
   }, [selectedUsers, onSelectedUsersChange]);
-
-  const availableUsers = eligibleUsers.filter(
-    (user) => !normalizedSelectedIds.includes(String(user.id))
-
-    
-  );
-
-  
 
   return (
     <div className={styles.inputGroup}>
@@ -111,16 +123,16 @@ export default function ContributorSelector({
 
       {selectedUsers.length > 0 && (
         <div className={styles.selectedChips}>
-            {selectedUsers.map((user) => (
+          {selectedUsers.map((user) => (
             <ContributorChip
-                key={user.id}
-                name={user.name || user.email}
-                disabled={disabled}
-                onRemove={() => handleRemove(user.id)}
+              key={user.id}
+              name={user.name || user.email}
+              disabled={disabled}
+              onRemove={() => handleRemove(user.id)}
             />
-            ))}
+          ))}
         </div>
-        )}
+      )}
 
       {error && <p className={styles.errorText}>{error}</p>}
     </div>

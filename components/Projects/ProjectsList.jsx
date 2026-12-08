@@ -76,7 +76,7 @@ export default function ProjectsList({ projects }) {
                 {/* Pied de carte : Équipe et Membres / Rôles */}
                 <div className={styles.cardFooter}>
                   <div className={styles.teamLabel}>
-                    👥 Équipe ({project.members ? project.members.length : 0})
+                     Équipe ({project.members ? project.members.length : 0})
                   </div>
                   <div className={styles.membersList}>
                     {/* Propriétaire */}
