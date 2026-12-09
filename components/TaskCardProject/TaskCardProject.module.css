@@ -93,7 +93,7 @@ ace
 
 .taskDescription {
   font-size: 14px;
-  color: #4b5563;
+  color: rgba(107, 114, 128, 1);
   margin: 0;
 }
 
@@ -171,7 +171,7 @@ ace
 
   margin-top: 20px;
   margin-bottom: 20px;
-  color: rgba(107, 114, 128, 1);
+  color: rgba(31, 31, 31, 1);
 }
 .footerTopRow {
   width: 100%;
@@ -470,4 +470,21 @@ ace
 
 .submitCommentBtn:not(:disabled):hover {
   background-color: #374151;
+}
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  min-width: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 12px;
+  
+}
+.label
+{
+  color: rgba(107, 114, 128, 1);
+  font-weight: 400;
+  font-size: 12px;
 }

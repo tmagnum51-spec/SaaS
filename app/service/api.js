@@ -71,7 +71,7 @@ export async function fetchUserTasks(token) {
   });
   if (!res.ok) return [];
   const json = await res.json();
-  console.log("Données utilisateur reçues :", json);
+ 
   return json?.data?.tasks || []; // On extrait directement le tableau grâce au JSON fourni
 }
 
@@ -83,7 +83,7 @@ export async function fetchUserProjects(token) {
   });
   if (!res.ok) return null;
   const json = await res.json();
-  console.log("Données projets reçues :", json);
+
   return json?.data?.projects || []; // On extrait directement le tableau grâce au JSON fourni
 }
 

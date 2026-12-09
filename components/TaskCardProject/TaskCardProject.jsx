@@ -20,7 +20,7 @@ export default function TaskCardProject({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const resolvedProjectId = projectId ?? task.projectId;
-  const formattedDate = formatDate(task.dueDate) || 'Aucune date';
+  const formattedDate = formatDate(task.dueDate, {day:'numeric', month: 'short'}) || 'Aucune date';
   const isInProgress = task.status === 'IN_PROGRESS';
   const isDone = task.status === 'DONE';
   const comments = task.comments ?? [];
@@ -159,7 +159,7 @@ export default function TaskCardProject({
 
         <div className={styles.dateContainer}>
           <span className={styles.metaItem}>
-            Échéance :{' '}
+            <span className={styles.label}>Échéance :</span>{' '}
             <svg className={styles.calendarIcon} viewBox="0 0 24 24">
               <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
             </svg>

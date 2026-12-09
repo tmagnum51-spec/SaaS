@@ -5,7 +5,7 @@ import TaskCard from '../TaskCard/TaskCard';
 
 export default function Kanban({ tasks, projectsMap = {}}) {
   // 1. Gestion du chargement et du tableau vide
-  console.log("🔍 [DEBUG Kanban] Tasks reçues :", tasks);
+ 
   
   if (tasks === undefined) {
     return <p className={styles.noTasks}>Chargement des tâches...</p>;

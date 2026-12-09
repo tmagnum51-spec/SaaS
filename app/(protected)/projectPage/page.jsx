@@ -24,7 +24,7 @@ async function fetchProjectTasks(token) {
   });
   if (!res.ok) return null;
   const json = await res.json();
-  console.log("Données utilisateur reçues :", json);
+
   return json?.data?.tasks || []; // On extrait directement le tableau grâce au JSON fourni
 }
 
@@ -41,7 +41,7 @@ async function DashboardContent() {
     fetchUserData(token),
     fetchUserTasks(token),
   ]);
-console.log("CE QUE CONTIENT 'user' :", user);
+
   const fullName = user?.name || 'Utilisateur par déf';
 
   return (

@@ -20,7 +20,7 @@ async function DashboardContent() {
     fetchUserTasks(token),
     fetchUserProjects(token),
   ]);
-console.log("CE QUE CONTIENT 'user' :", user);
+
   const fullName = user?.name || 'Utilisateur par déf';
 
   return (

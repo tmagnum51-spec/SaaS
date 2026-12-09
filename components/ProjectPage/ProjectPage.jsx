@@ -4,8 +4,7 @@ export default async function ProjectPage({ params }) {
   // On extrait l'id de l'URL (/projects/42 -> id = 42)
   const { id } = params;
 
-  // Vous pouvez maintenant utiliser cet id pour vos requêtes fetch !
-  console.log("ID du projet affiché :", id);
+
 
   return (
     <div>
@@ -18,7 +17,7 @@ export default async function ProjectPage({ params }) {
 
 export default function TaskList({ params }) {
   // 1. Si le tableau est vide ou inexistant, on affiche le message et on STOPPE tout ici
-  console.log("🔍 [DEBUG TaskList] Tasks reçues :", tasks);
+
   if (tasks === undefined) {
     return <p className={styles.noTasks}>Chargement des tâches...</p>;
   }
