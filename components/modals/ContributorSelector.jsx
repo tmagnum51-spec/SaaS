@@ -48,19 +48,6 @@ export default function ContributorSelector({
     };
   }, [token]);
 
-  const handleSelectChange = (e) => {
-    const id = e.target.value;
-    if (!id) return;
-
-    if (!selectedIds.includes(id)) {
-      onChange([...selectedIds, id]);
-    }
-  };
-
-  const handleRemove = (idToRemove) => {
-    onChange(selectedIds.filter((id) => String(id) !== String(idToRemove)));
-  };
-
   const normalizedAllowedIds = useMemo(
     () => (Array.isArray(allowedIds) ? allowedIds.map(String) : null),
     [allowedIds]
@@ -70,6 +57,35 @@ export default function ContributorSelector({
     () => selectedIds.map(String),
     [selectedIds]
   );
+
+  // Retire automatiquement les IDs sélectionnés qui ne font pas partie de allowedIds
+  useEffect(() => {
+    if (!normalizedAllowedIds || !onChange) return;
+
+    const filteredIds = selectedIds.filter((id) =>
+      normalizedAllowedIds.includes(String(id))
+    );
+
+    if (filteredIds.length !== selectedIds.length) {
+      onChange(filteredIds);
+    }
+  }, [normalizedAllowedIds, selectedIds, onChange]);
+
+  const handleSelectChange = (e) => {
+    const id = e.target.value;
+    if (!id) return;
+
+    const alreadySelected = selectedIds.some(
+      (selectedId) => String(selectedId) === String(id)
+    );
+    if (!alreadySelected) {
+      onChange?.([...selectedIds, id]);
+    }
+  };
+
+  const handleRemove = (idToRemove) => {
+    onChange?.(selectedIds.filter((id) => String(id) !== String(idToRemove)));
+  };
 
   const eligibleUsers = useMemo(
     () =>

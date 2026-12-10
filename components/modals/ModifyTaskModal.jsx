@@ -21,7 +21,7 @@ const STATUS_OPTIONS = [
 ];
 
 
-const extractAssigneeIds = (taskItem) => {
+const extractAssigneeIds = (taskItem, allowedIds = null) => {
   const rawList = Array.isArray(taskItem?.assignees)
     ? taskItem.assignees
     : Array.isArray(taskItem?.assigneeIds)
@@ -30,16 +30,25 @@ const extractAssigneeIds = (taskItem) => {
         ? taskItem.assignedUsers
         : [];
 
-  return rawList
+  const extracted = rawList
     .map((item) => {
       if (item == null) return null;
       if (typeof item === 'object') {
-        return item.userId ?? item.user?.id ?? item.id ?? null;
+        return item.user?.id ?? item.userId ?? item.id ?? null;
       }
       return item;
     })
     .filter((id) => id != null)
     .map(String);
+
+  const uniqueIds = Array.from(new Set(extracted));
+
+  if (!Array.isArray(allowedIds) || allowedIds.length === 0) {
+    return uniqueIds;
+  }
+
+  const allowedSet = new Set(allowedIds.filter(Boolean).map(String));
+  return uniqueIds.filter((id) => allowedSet.has(id));
 };
 
 export default function ModifyTaskModal({
