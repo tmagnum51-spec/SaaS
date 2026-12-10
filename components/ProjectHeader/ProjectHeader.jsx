@@ -173,21 +173,21 @@ export default function ProjectHeader({
 
   return (
     <header className={styles.dashboardContainer}>
-      {/* Bouton flèche en dehors du bloc principal, décalé à gauche */}
-      <Link
-        href={backHref}
-        className={styles.backButton}
-        aria-label="Retour aux projets"
-        title="Retour aux projets"
-      >
-        <ArrowLeftIcon />
-      </Link>
+    
 
       {/* Contenu principal aligné avec la liste des tâches */}
       <div className={styles.headerContent}>
         <div className={styles.headerTop}>
           <div>
             <div className={styles.TitleDescButton}>
+              <Link
+                href={backHref}
+                className={styles.backButton}
+                aria-label="Retour aux projets"
+                title="Retour aux projets"
+              >
+                <ArrowLeftIcon />
+              </Link>
               <div className={styles.TitleDesc}>
                 <h1 className={styles.DashboardTitle}>
                   {project?.name ?? 'Projet introuvable'}

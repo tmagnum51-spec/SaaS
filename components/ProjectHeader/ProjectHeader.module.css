@@ -9,12 +9,10 @@
 
 /* Flèche vers la gauche en dehors de la div principale, décalée sur la gauche */
 .backButton {
-  position: absolute;
-  top: 28px;
-  left: -18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
   border: 1px solid #e5e7eb;
@@ -24,7 +22,6 @@
   text-decoration: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: background-color 0.15s ease, border-color 0.15s ease;
-  z-index: 2;
 }
 
 .backButton:hover {
@@ -42,6 +39,7 @@
 
 .headerTop {
   width: 100%;
+  flex-direction:row;
 }
 
 .headerTop > div {
@@ -50,9 +48,9 @@
 
 .TitleDescButton {
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* ou flex-start si tu préfères l'aligner tout en haut */
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   width: 100%;
   margin-bottom: 20px;
 }
