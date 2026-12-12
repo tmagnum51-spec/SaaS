@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 
 // Fonction API existante pour créer une tâche en base de données
-import { createTask } from '@/app/service/api';
+import { createTask } from '@/app/service/taskService';
 
 // Wrapper de modale réutilisé dans ton projet
 import ModalWrapper from './ModalWrapper';

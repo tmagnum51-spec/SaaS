@@ -1,4 +1,4 @@
-import { deleteTask } from '@/app/service/api';
+import { deleteTask } from '@/app/service/taskService';
 
 export function useProjectTaskHandlers({
   projectId,

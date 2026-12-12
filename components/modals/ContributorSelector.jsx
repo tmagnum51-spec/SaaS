@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
-import { getAllUsers } from '@/app/service/api';
+import { getAllUsers } from '@/app/service/userService';
 import styles from './CreateProjectModal.module.css';
 import ContributorChip from '../contributorBadges/ContributorChip';
 

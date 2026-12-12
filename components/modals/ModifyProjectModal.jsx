@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
-import { modifyProject } from '@/app/service/api';
+import { modifyProject } from '@/app/service/projectService';
 import ModalWrapper from './ModalWrapper';
 import styles from './ModifyProjectModal.module.css';
 

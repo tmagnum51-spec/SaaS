@@ -16,7 +16,7 @@ import styles from './ProjectHeader.module.css';
 import { useAuth } from '@/app/context/AuthContext';
 
 // Service API pour récupérer les projets de l'utilisateur
-import { getProjectsByUser } from '@/app/service/api';
+import { getProjectsByUser } from '@/app/service/projectService';
 
 // Modales existantes du projet
 import CreateTaskModal from '../modals/CreateTaskModal';

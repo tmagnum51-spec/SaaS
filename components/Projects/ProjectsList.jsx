@@ -2,16 +2,26 @@
 import { getInitials } from '@/app/utils/getInitials';
 import styles from './ProjectsList.module.css';
 import Link from 'next/link';
-import { useState } from 'react';
 import { useProjectHandlers } from '@/app/hooks/useProjectTaskHandlers';
 import ProjectHeader from '../ProjectHeader/ProjectHeader';
 import ProjectsHeader from '../ProjectsHeader/ProjectsHeader';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 
 export default function ProjectsList({ projects }) {
+  const router = useRouter();
   const [projectList, setProjectList] = useState(projects);
   const [error, setError] = useState(null);
   const {handleProjectCreated} = useProjectHandlers({setProjects:setProjectList, setError,})
+
+  useEffect(() => {
+    router.refresh();
+  }, [router]);
+
+  useEffect(() => {
+    setProjectList(projects);
+  }, [projects]);
 
 if (error) {
     return (

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 
 // Fonction d'appel API pour créer une tâche dans le projet
-import { createTask } from '@/app/service/api';
+import { createTask } from '@/app/service/taskService';
 
 // Conteneur générique de modale
 import ModalWrapper from './ModalWrapper';

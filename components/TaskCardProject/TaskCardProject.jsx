@@ -2,7 +2,7 @@ import { useState } from 'react';
 import styles from './TaskCardProject.module.css';
 import { formatDate } from '@/app/utils/formatDate';
 import { getInitials } from '@/app/utils/getInitials';
-import { addComment } from '@/app/service/api';
+import { addComment } from '@/app/service/taskService';
 
 export default function TaskCardProject({
   task,

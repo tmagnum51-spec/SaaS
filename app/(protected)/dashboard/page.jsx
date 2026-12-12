@@ -3,7 +3,9 @@ import { cookies } from 'next/headers';
 import TaskList from '@/components/TaskList/TaskList';
 import styles from './page.module.css';
 import DashboardHeader from '@/components/DashboardHeader/DashboardHeader';
-import { fetchUserData, fetchUserProjects, fetchUserTasks } from '@/app/service/api';
+import { fetchUserData } from '@/app/service/userService';
+import { fetchUserTasks } from '@/app/service/taskService';
+import { fetchUserProjects }from '@/app/service/projectService';
 
 
 async function DashboardContent() {

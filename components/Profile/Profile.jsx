@@ -3,7 +3,7 @@
 // Imports React et dépendances applicatives
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
-import { updateProfile, updatePassword } from '@/app/service/api';
+import { updateProfile, updatePassword } from '@/app/service/userService';
 import styles from './Profile.module.css';
 
 // Règle de validation alignée sur le backend (8+ caractères, 1 minuscule, 1 majuscule, 1 chiffre)

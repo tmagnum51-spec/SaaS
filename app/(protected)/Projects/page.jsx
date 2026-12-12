@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import ProjectsList from '@/components/Projects/ProjectsList';
 import styles from './page.module.css';
 import ProjectsHeader from '@/components/ProjectsHeader/ProjectsHeader';
-import { getProjectsByUser } from '@/app/service/api';
+import { getProjectsByUser } from '@/app/service/projectService';
 
 
 // async function fetchUserData(token) {

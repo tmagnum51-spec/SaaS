@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
-import { modifyTask } from '@/app/service/api';
+import { modifyTask } from '@/app/service/taskService';
 import ModalWrapper from './ModalWrapper';
 import ContributorSelector from './ContributorSelector';
 import styles from './ModifyTaskModal.module.css';

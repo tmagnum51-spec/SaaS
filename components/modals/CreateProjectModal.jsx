@@ -2,7 +2,7 @@
 
 import {useCallback, useState } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
-import { createProjects } from '@/app/service/api';
+import { createProjects } from '@/app/service/projectService';
 import ModalWrapper from './ModalWrapper';
 import ContributorSelector from './ContributorSelector';
 import styles from './CreateProjectModal.module.css';
