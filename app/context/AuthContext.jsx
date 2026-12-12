@@ -11,9 +11,9 @@ export function AuthProvider({ children }) {
   const fetchUser = async () => {
     try {
       // On appelle une route Next.js (ou directement Express si le CORS/Proxy est géré)
-      // Si votre API Express gère les cookies avec credentials: 'include' :
+      // Si API Express gère les cookies avec credentials: 'include' :
       const res = await fetch('http://localhost:8000/auth/profile', {
-        credentials: 'include', // 👈 Indispensable pour envoyer le cookie HttpOnly vers Express
+        credentials: 'include', 
         cache: 'no-store',
       });
 

@@ -13,19 +13,34 @@ export default function ProjectsList({ projects }) {
   const [error, setError] = useState(null);
   const {handleProjectCreated} = useProjectHandlers({setProjects:setProjectList, setError,})
 
-  if (error) {
-    return <p className={styles.noTasks}>{error}</p>;
-  
+if (error) {
+    return (
+      <>
+        <ProjectsHeader onProjectCreated={handleProjectCreated} />
+        <p className={styles.noTasks}>{error}</p>
+      </>
+    );
   }
   if (projectList === undefined) {
-    return <p className={styles.noTasks}>Chargement des projets...</p>;
+    return (
+      <>
+      
+        <ProjectsHeader onProjectCreated={handleProjectCreated} />
+        <p className={styles.noTasks}>Chargement des projets...</p>
+      </>
+    );
   }
-  if (projectList.length ===0) {
-    return <p className={styles.noTasks}> Aucun projet</p>
+  if (!Array.isArray(projectList) || projectList.length === 0) {
+    return (
+      <>
+      
+        <ProjectsHeader onProjectCreated={handleProjectCreated} />
+        <div className={styles.emptyState}>
+        <p className={styles.noTasks}>Aucun projet</p>
+        </div>
+      </>
+    );
   }
-
-  
-
   // 2. Si on arrive ici, c'est qu'il y a des projets : on affiche la liste normalement
   return (
     <>
