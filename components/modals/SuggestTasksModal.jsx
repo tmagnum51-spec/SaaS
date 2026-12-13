@@ -316,6 +316,7 @@ export default function SuggestTasksModal({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Décrivez les tâches que vous souhaitez ajouter..."
+            aria-label="Décrivez les tâches que vous souhaitez ajouter"
             className={styles.promptInput}
             disabled={loadingSuggestions || submittingTasks}
           />

@@ -228,7 +228,7 @@ export default function TaskCardProject({
 
               <div className={styles.newCommentWrapper}>
                 <div className={styles.comContainer}>
-                  <div className={styles.authorInitials}>{currentUserInitials}</div>
+                  <div className={styles.authorInitials}>{currentUserInitials} aria-hidden="true"</div>
                   <form
                     id={`comment-form-${task.id}`}
                     onSubmit={handleCommentSubmit}
@@ -240,6 +240,11 @@ export default function TaskCardProject({
                       value={commentInput}
                       onChange={(e) => setCommentInput(e.target.value)}
                       placeholder="Ajouter un commentaire..."
+                      aria-label={
+                        task?.title
+                          ? `Ajouter un commentaire pour la tâche ${task.title}`
+                          : 'Ajouter un commentaire'
+                      }
                       disabled={isSubmitting}
                     />
                   </form>

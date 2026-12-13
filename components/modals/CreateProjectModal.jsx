@@ -74,8 +74,9 @@ export default function CreateProjectModal({ isOpen, onClose, onProjectCreated }
       title="Créer un nouveau projet"
     >
       <form onSubmit={handleSubmit} className={styles.form}>
-        <label className={styles.label}>Titre*</label>
+        <label htmlFor="create-project-title" className={styles.label}>Titre*</label>
         <input
+          id="create-project-title"
           type="text"
           value={projectTitle}
           onChange={(e) => setProjectTitle(e.target.value)}
@@ -83,8 +84,9 @@ export default function CreateProjectModal({ isOpen, onClose, onProjectCreated }
           required
         />
 
-        <label className={styles.label}>Description*</label>
+        <label htmlFor="create-project-description" className={styles.label}>Description*</label>
         <input
+          id="create-project-description"
           type="text"
           value={projectDescription}
           onChange={(e) => setProjectDescription(e.target.value)}

@@ -228,8 +228,8 @@ export default function Profile({ initialData, onProfileUpdated }) {
         </div>
 
         {/* Messages d'erreur ou de confirmation */}
-        {error && <p className={styles.errorText}>{error}</p>}
-        {successMessage && <p className={styles.successText}>{successMessage}</p>}
+        {error && <p role="alert" className={styles.errorText}>{error}</p>}
+        {successMessage && <p role="status" aria-live="polite" className={styles.successText}>{successMessage}</p>}
 
         {/* Boutons d'action */}
         <div className={styles.actions}>
