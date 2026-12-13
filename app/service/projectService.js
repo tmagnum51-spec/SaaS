@@ -127,3 +127,22 @@ export async function getProjectsByUser(token) {
 
   return projectList;
 }
+export async function getProjectById(projectId, token) {
+  if (!projectId) return null;
+
+  const headers = {};
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(`${API_URL}/projects/${projectId}`, {
+    method: 'GET',
+    headers,
+    credentials: 'include',
+    cache: 'no-store',
+  });
+
+  if (!res.ok) return null;
+  const json = await res.json();
+  return json?.data?.project ?? json?.data ?? null;
+}

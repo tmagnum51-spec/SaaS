@@ -141,3 +141,27 @@ export async function modifyTask(projectId, taskId, taskData, token) {
 
   return data?.data?.task ?? data?.data ?? data;
 }
+export async function getProjectTasks(projectId, token) {
+  if (!projectId) {
+    throw new Error("L'identifiant du projet est manquant.");
+  }
+
+  const headers = {};
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(`${API_URL}/projects/${projectId}/tasks`, {
+    method: 'GET',
+    headers,
+    credentials: 'include',
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    throw new Error(`Erreur serveur (${res.status})`);
+  }
+
+  const json = await res.json();
+  return Array.isArray(json?.data?.tasks) ? json.data.tasks : [];
+}

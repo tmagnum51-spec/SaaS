@@ -204,7 +204,9 @@ export default function TaskCardProject({
 
                     return (
                       <div key={comment.id ?? index} className={styles.comContainer}>
-                        <div className={styles.authorInitials}>{initials}</div>
+                        <div className={authorName && currentUserName && authorName === currentUserName
+                          ? styles.currentUserInitials
+                          : styles.authorInitials} aria-hidden="true">{initials}</div>
                         <li className={styles.commentItem}>
                           <div className={styles.commentHeader}>
                             <span className={styles.commentAuthor}>{authorName}</span>
@@ -229,7 +231,7 @@ export default function TaskCardProject({
               <div className={styles.newCommentWrapper}>
                 <div className={styles.comContainer}>
                   
-                  <div className={styles.authorInitials} aria-hidden="true">
+                  <div className={styles.currentUserInitials} aria-hidden="true">
                     {currentUserInitials ? currentUserInitials : ""}
                   </div>
                   <form
