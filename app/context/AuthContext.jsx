@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_URL } from '../service/api';
 
 const AuthContext = createContext(null);
 
@@ -12,7 +13,7 @@ export function AuthProvider({ children }) {
     try {
       // On appelle une route Next.js (ou directement Express si le CORS/Proxy est géré)
       // Si API Express gère les cookies avec credentials: 'include' :
-      const res = await fetch('http://localhost:8000/auth/profile', {
+      const res = await fetch(`${API_URL}/auth/profile`, {
         credentials: 'include', 
         cache: 'no-store',
       });

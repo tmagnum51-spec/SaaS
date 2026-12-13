@@ -4,7 +4,7 @@ import { API_URL } from "./api";
 export async function fetchUserProjects(token) {
   const res = await fetch(`${API_URL}/projects`, {
     headers: { Authorization: `Bearer ${token}` },
-    cache: 'no-store',
+    cache: "no-store",
   });
   if (!res.ok) return null;
   const json = await res.json();
@@ -12,23 +12,24 @@ export async function fetchUserProjects(token) {
   return json?.data?.projects || []; // On extrait directement le tableau grâce au JSON fourni
 }
 
-
 // Créer un nouveau projet
 export async function createProjects(projectData, token) {
-    const headers = {'Content-Type': 'application/json',};
+  const headers = { "Content-Type": "application/json" };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
   const res = await fetch(`${API_URL}/projects`, {
-    method: 'POST',
+    method: "POST",
     headers,
-    credentials: 'include',
+    credentials: "include",
     body: JSON.stringify(projectData),
   });
 
   if (!res.ok) {
     const errData = await res.json().catch(() => null);
-    throw new Error(errData?.message || `Erreur lors de la création (${res.status})`);
+    throw new Error(
+      errData?.message || `Erreur lors de la création (${res.status})`,
+    );
   }
 
   return res.json();
@@ -38,41 +39,37 @@ export async function modifyProject(projectId, projectData, token) {
   if (!projectId) {
     throw new Error("L'identifiant du projet est manquant.");
   }
- 
-  const headers = { 'Content-Type': 'application/json' };
+
+  const headers = { "Content-Type": "application/json" };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(
-    `${API_URL}/projects/${projectId}`,
-    {
-      method: 'PUT',
-      headers,
-      credentials: 'include',
-      body: JSON.stringify(projectData),
-    }
-    
-  );
+  const res = await fetch(`${API_URL}/projects/${projectId}`, {
+    method: "PUT",
+    headers,
+    credentials: "include",
+    body: JSON.stringify(projectData),
+  });
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
     throw new Error(
-      data?.message || `Erreur lors de la modification (${res.status})`
+      data?.message || `Erreur lors de la modification (${res.status})`,
     );
   }
-  return data?.data ?? data?.data?.project ??  null;
+  return data?.data ?? data?.data?.project ?? null;
 }
 // Fonction pour récupérer tous les projets où l'utilisateur connecté a une tâche assignée pour le Dashboard
 
 export async function getProjectsByUser(token) {
-
-    const headers = {};
+  const headers = {};
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
   const res = await fetch(`${API_URL}/projects`, {
-    headers, credentials: "include",
+    headers,
+    credentials: "include",
     cache: "no-store",
   });
   if (!res.ok) return null;
@@ -89,31 +86,39 @@ export async function getProjectsByUser(token) {
   */
 
   // Si pas de projet : on renvoit null
-  if(projectList.length <= 0){
-    return []
+  if (projectList.length <= 0) {
+    return [];
   }
 
-  for(let i=0; i < projectList.length; i++){
+  const taskHeaders = {};
+  if (token) {
+    taskHeaders.Authorization = `Bearer ${token}`;
+  }
+
+  for (let i = 0; i < projectList.length; i++) {
     const id = projectList[i].id;
 
     // Récupération des tâches du projet
     const resTasks = await fetch(`${API_URL}/projects/${id}/tasks`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: taskHeaders,
+      credentials: "include",
       cache: "no-store",
-    })
+    });
 
     // Si pas de tâche trouvée, on passe à la suite
     if (!resTasks.ok) continue;
 
-    const json = await resTasks.json()
+    const json = await resTasks.json();
     // Format à vérifier sur SWAGGER
-    const tasks = json?.data?.tasks || []
+    const tasks = json?.data?.tasks || [];
 
     // Calcul des tâches
-    
+
     const totalTasks = tasks.length;
-    const completedTasks = tasks.filter(task =>task.status === 'DONE').length; // À compléter
-    
+    const completedTasks = tasks.filter(
+      (task) => task.status === "DONE",
+    ).length; // À compléter
+
     // Ajout des informations au projet
     projectList[i].totalTasks = totalTasks;
     projectList[i].completedTasks = completedTasks;
@@ -121,5 +126,4 @@ export async function getProjectsByUser(token) {
   }
 
   return projectList;
-
 }

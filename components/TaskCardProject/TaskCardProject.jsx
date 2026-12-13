@@ -180,7 +180,7 @@ export default function TaskCardProject({
               >
                 <svg
                   className={`${styles.chevron} ${isCommentsOpen ? styles.chevronOpen : ''}`}
-                  viewBox="0 0 24 24"
+                  viewBox="0 0 24 24" 
                   aria-hidden="true"
                 >
                   <polyline points="6 9 12 15 18 9" />
@@ -228,7 +228,10 @@ export default function TaskCardProject({
 
               <div className={styles.newCommentWrapper}>
                 <div className={styles.comContainer}>
-                  <div className={styles.authorInitials}>{currentUserInitials} aria-hidden="true"</div>
+                  
+                  <div className={styles.authorInitials} aria-hidden="true">
+                    {currentUserInitials ? currentUserInitials : ""}
+                  </div>
                   <form
                     id={`comment-form-${task.id}`}
                     onSubmit={handleCommentSubmit}

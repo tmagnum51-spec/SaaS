@@ -1,3 +1,4 @@
+import { API_URL } from '@/app/service/api';
 import { NextResponse } from 'next/server';
 
 export async function POST(request) {
@@ -5,7 +6,7 @@ export async function POST(request) {
     const body = await request.json();
 
     // 1. Appel vers le backend 
-    const backendResponse = await fetch('http://localhost:8000/auth/login', {
+    const backendResponse = await fetch(`${API_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

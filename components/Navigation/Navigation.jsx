@@ -71,7 +71,7 @@ export default function Navigation() {
           <Link
             href="/profile"
             className={`${styles.profileButton} ${pathname === "/profile" ? styles.activeProfile : ""}`}
-            aria-label={fullName ? `Mon profil (${fullName})` : "Mon profil"}
+            aria-label="Mon profil"
             aria-current={pathname === "/profile" ? "page" : undefined}
           >
             {!mounted || authLoading ? "..." : initials}

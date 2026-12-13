@@ -10,6 +10,7 @@ import ProjectHeader from '@/components/ProjectHeader/ProjectHeader';
 import ModifyTaskModal from '@/components/modals/ModifyTaskModal';
 import { canDeleteTask } from '@/app/utils/permissions';
 import { useProjectTaskHandlers } from '@/app/hooks/useProjectTaskHandlers';
+import { API_URL } from '@/app/service/api';
 
 export default function ProjectDetails() {
   const { id } = useParams();
@@ -41,17 +42,19 @@ export default function ProjectDetails() {
 
       try {
         const [projectRes, tasksRes] = await Promise.all([
-          fetch(`http://localhost:8000/projects/${id}`, {
+          fetch(`${API_URL}/projects/${id}`, {
             method: 'GET',
             credentials: 'include',
             cache: 'no-store',
           }),
-          fetch(`http://localhost:8000/projects/${id}/tasks`, {
+          fetch(`${API_URL}/projects/${id}/tasks`, {
             method: 'GET',
             credentials: 'include',
             cache: 'no-store',
           }),
         ]);
+        console.log('Project response:', projectRes);
+        console.log('Tasks response:', tasksRes);
 
         if (!tasksRes.ok) {
           throw new Error(`Erreur serveur (${tasksRes.status})`);
@@ -65,6 +68,7 @@ export default function ProjectDetails() {
         const json = await tasksRes.json();
         const taskList = Array.isArray(json?.data?.tasks) ? json.data.tasks : [];
         setTasks(taskList);
+        console.log('Fetched tasks:', taskList);
       } catch (err) {
         console.error('Erreur chargement tâches projet :', err);
         setError('Impossible de charger les tâches du projet.');
@@ -75,6 +79,7 @@ export default function ProjectDetails() {
 
     loadProjectAndTasks();
   }, [id, authLoading, user?.id]);
+  
 
   const {
     handleTaskCreated,

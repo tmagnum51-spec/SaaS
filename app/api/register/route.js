@@ -5,7 +5,7 @@ export async function POST(request) {
     const body = await request.json();
 
     // 1. Appel vers le backend 
-    const backendResponse = await fetch('http://localhost:8000/auth/register', {
+    const backendResponse = await fetch(`${API_URL}/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

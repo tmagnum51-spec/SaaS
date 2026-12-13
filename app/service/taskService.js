@@ -8,6 +8,7 @@ export async function fetchUserTasks(token) {
   });
   if (!res.ok) return [];
   const json = await res.json();
+  
  
   return json?.data?.tasks || []; // On extrait directement le tableau grâce au JSON fourni
 }
