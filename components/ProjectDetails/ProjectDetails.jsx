@@ -10,7 +10,6 @@ import ProjectHeader from '@/components/ProjectHeader/ProjectHeader';
 import ModifyTaskModal from '@/components/modals/ModifyTaskModal';
 import { canDeleteTask } from '@/app/utils/permissions';
 import { useProjectTaskHandlers } from '@/app/hooks/useProjectTaskHandlers';
-import { API_URL } from '@/app/service/api';
 import { getProjectById } from '@/app/service/projectService';
 import { getProjectTasks } from '@/app/service/taskService';
 

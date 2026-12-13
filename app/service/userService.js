@@ -52,15 +52,21 @@ export async function updatePassword(profileData, token) {
 }
 
 export async function fetchUserData(token) {
+  const headers = {};
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const res = await fetch(`${API_URL}/auth/profile`, {
-    headers: { Authorization: `Bearer ${token}` },
+    headers,
+    credentials: 'include',
     cache: 'no-store',
   });
+
   if (!res.ok) return null;
+
   const json = await res.json();
-  
-  
-  return json?.data?.user || null; 
+  return json?.data?.user || json?.user || null;
 }
 
 // Recupérer tous les utilisateur pour créer le menu de selection des membre de projets et des assignee de tasks

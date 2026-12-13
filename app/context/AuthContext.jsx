@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
-import { API_URL } from '../service/api';
+import { fetchUserData } from '../service/userService';
 
 const AuthContext = createContext(null);
 
@@ -8,24 +8,12 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fonction centralisée pour récupérer le profil utilisateur
+  
   const fetchUser = async () => {
     try {
-      // On appelle une route Next.js (ou directement Express si le CORS/Proxy est géré)
-      // Si API Express gère les cookies avec credentials: 'include' :
-      const res = await fetch(`${API_URL}/auth/profile`, {
-        credentials: 'include', 
-        cache: 'no-store',
-      });
-
-      if (!res.ok) {
-        setUser(null);
-        return;
-      }
-
-      const json = await res.json();
-      const userData = json?.data?.user || json?.user || null;
-      setUser(userData);
+     // appel a userService pour récupérer les données de l'utilisateur connecté
+      const userData = await fetchUserData();
+      setUser(userData || null);
     } catch (error) {
       console.error("Erreur lors de la récupération du profil :", error);
       setUser(null);
