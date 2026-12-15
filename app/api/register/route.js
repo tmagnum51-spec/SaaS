@@ -1,3 +1,4 @@
+import { API_URL } from '@/app/service/api';
 import { NextResponse } from 'next/server';
 
 export async function POST(request) {

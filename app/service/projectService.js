@@ -109,7 +109,7 @@ export async function getProjectsByUser(token) {
     if (!resTasks.ok) continue;
 
     const json = await resTasks.json();
-    // Format à vérifier sur SWAGGER
+    
     const tasks = json?.data?.tasks || [];
 
     // Calcul des tâches

@@ -35,7 +35,8 @@ function daysToUtcIso(daysFromNow = 7) {
   const safeDays = Number.isFinite(Number(daysFromNow))
     ? Number(daysFromNow)
     : 7;
-  const date = new Date(Date.now() + safeDays * 24 * 60 * 60 * 1000);
+  const nowMs = Date.now();
+  const date = new Date(nowMs + safeDays * 24 * 60 * 60 * 1000);
   return new Date(
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
   ).toISOString();

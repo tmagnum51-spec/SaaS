@@ -66,9 +66,12 @@ export default function LoginForm() {
         {error && <p className={styles.error}>{error}</p>}
         
         <div className={styles.inputGroup}>
-          <label>Email :</label>
+          <label htmlFor="login-email">Email :</label>
           <input
+            id="login-email"
+            name="email"
             type="email"
+            autoComplete="email"
             className={styles.input}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -77,9 +80,12 @@ export default function LoginForm() {
         </div>
 
         <div className={styles.inputGroup}>
-          <label>Mot de passe :</label>
+          <label htmlFor="login-password">Mot de passe :</label>
           <input
+            id="login-password"
+            name="password"
             type="password"
+            autoComplete="current-password"
             className={styles.input}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
